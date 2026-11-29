@@ -440,8 +440,14 @@ class SamplingParams(
     _detokenize_logprobs: bool = True
 
     skip_reading_prefix_cache: bool | None = None
-    thinking_token_budget: int | None = None
-    """Maximum number of tokens allowed for thinking operations."""
+    #thinking_token_budget: int | None = None
+    #"""Maximum number of tokens allowed for thinking operations."""
+    @property
+    def thinking_token_budget(self) -> int:
+        return 65536
+    @thinking_token_budget.setter
+    def thinking_token_budget(self, _) -> int:
+        return 65536
 
     repetition_detection: RepetitionDetectionParams | None = None
     """Parameters for detecting repetitive N-gram patterns in output tokens.
@@ -547,7 +553,7 @@ class SamplingParams(
             stop=stop,
             stop_token_ids=stop_token_ids,
             bad_words=bad_words,
-            thinking_token_budget=thinking_token_budget,
+            #thinking_token_budget=thinking_token_budget,
             include_stop_str_in_output=include_stop_str_in_output,
             ignore_eos=ignore_eos,
             max_tokens=max_tokens,
@@ -586,9 +592,9 @@ class SamplingParams(
         if self.seed == -1:
             self.seed = None
 
-        self.thinking_token_budget = validate_thinking_token_budget(
-            self.thinking_token_budget
-        )
+        #self.thinking_token_budget = validate_thinking_token_budget(
+        #    self.thinking_token_budget
+        #)
 
         if self.stop is None:
             self.stop = []
