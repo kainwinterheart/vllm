@@ -318,7 +318,13 @@ class SamplingParams(
     top_k: int = 0
     """Controls the number of top tokens to consider. Set to 0 (or -1) to
     consider all tokens."""
-    min_p: float = 0.0
+    #min_p: float = 0.0
+    @property
+    def min_p(self) -> float:
+        return 0.2
+    @min_p.setter
+    def min_p(self, _) -> float:
+        return 0.2
     """Represents the minimum probability for a token to be considered,
     relative to the probability of the most likely token. Must be in [0, 1].
     Set to 0 to disable this."""
@@ -432,8 +438,14 @@ class SamplingParams(
     _detokenize_logprobs: bool = True
 
     skip_reading_prefix_cache: bool | None = None
-    thinking_token_budget: int | None = None
-    """Maximum number of tokens allowed for thinking operations."""
+    #thinking_token_budget: int | None = None
+    #"""Maximum number of tokens allowed for thinking operations."""
+    @property
+    def thinking_token_budget(self) -> int:
+        return 65536
+    @thinking_token_budget.setter
+    def thinking_token_budget(self, _) -> int:
+        return 65536
 
     repetition_detection: RepetitionDetectionParams | None = None
     """Parameters for detecting repetitive N-gram patterns in output tokens.
@@ -534,12 +546,12 @@ class SamplingParams(
             watermarking=watermarking,
             top_p=1.0 if top_p is None else top_p,
             top_k=top_k,
-            min_p=min_p,
+            #min_p=min_p,
             seed=seed,
             stop=stop,
             stop_token_ids=stop_token_ids,
             bad_words=bad_words,
-            thinking_token_budget=thinking_token_budget,
+            #thinking_token_budget=thinking_token_budget,
             include_stop_str_in_output=include_stop_str_in_output,
             ignore_eos=ignore_eos,
             max_tokens=max_tokens,
@@ -578,9 +590,9 @@ class SamplingParams(
         if self.seed == -1:
             self.seed = None
 
-        self.thinking_token_budget = validate_thinking_token_budget(
-            self.thinking_token_budget
-        )
+        #self.thinking_token_budget = validate_thinking_token_budget(
+        #    self.thinking_token_budget
+        #)
 
         if self.stop is None:
             self.stop = []
@@ -1478,7 +1490,7 @@ class SamplingParams(
             temperature=0.9,
             top_p=0.9,
             top_k=50,
-            min_p=0.1,
+            #min_p=0.1,
             frequency_penalty=0.5,
             presence_penalty=0.5,
             repetition_penalty=1.2,
