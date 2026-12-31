@@ -391,7 +391,7 @@ def run_mixed_prefill_decode_warmup(
 
     sampling_params = SamplingParams(
         max_tokens=2,
-        temperature=0.0,
+        #temperature=0.0,
         watermarking=False,
     )
 
@@ -434,7 +434,7 @@ def run_mixed_prefill_decode_warmup(
         mixed_output.scheduled_cached_reqs = cached_decode_req
     prefill_sampling_params = SamplingParams(
         max_tokens=2,
-        temperature=0.0,
+        #temperature=0.0,
         watermarking=False,
         prompt_logprobs=prompt_logprobs,
     )
@@ -522,7 +522,7 @@ def run_context_prefill_warmup(
 
     req_ids = [f"_context_warmup_{i}_" for i in range(num_reqs)]
     token_ids = _warmup_token_ids(model_runner, context_len + query_len)
-    sampling_params = SamplingParams(max_tokens=1, temperature=0.0)
+    sampling_params = SamplingParams(max_tokens=1)#, temperature=0.0)
     prefill_output = SchedulerOutput.make_empty()
     prefill_output.num_spec_tokens_to_schedule = (
         model_runner.vllm_config.num_scheduled_spec_tokens
@@ -760,7 +760,7 @@ def _warmup_kernels(
         pooling_params.verify(model_runner.model_config)
     else:
         sampling_params = (
-            SamplingParams(temperature=0)
+            SamplingParams() # temperature=0)
             if greedy
             else SamplingParams.for_sampler_warmup()
         )
