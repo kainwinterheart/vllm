@@ -310,17 +310,35 @@ class SamplingParams(
     """Penalizes new tokens based on whether they appear in the prompt and the
     generated text so far. Values > 1 encourage the model to use new tokens,
     while values < 1 encourage the model to repeat tokens."""
-    temperature: float = 1.0
+    #temperature: float = 1.0
+    @property
+    def temperature(self) -> float:
+        return 1.0
+    @temperature.setter
+    def temperature(self, v: float) -> float:
+        return 1.0
     """Controls the randomness of the sampling. Lower values make the model
     more deterministic, while higher values make the model more random. Zero
     means greedy sampling."""
     watermarking: bool | None = None
     """Whether to apply the engine's configured watermark to this request.
     `None` defaults to enabled."""
-    top_p: float = 1.0
+    #top_p: float = 1.0
+    @property
+    def top_p(self) -> float:
+        return 0.95
+    @top_p.setter
+    def top_p(self, v: float) -> float:
+        return 0.95
     """Controls the cumulative probability of the top tokens to consider. Must
     be in (0, 1]. Set to 1 to consider all tokens."""
-    top_k: int = 0
+    #top_k: int = 0
+    @property
+    def top_k(self) -> int:
+        return 64
+    @top_k.setter
+    def top_k(self, v: int) -> int:
+        return 64
     """Controls the number of top tokens to consider. Set to 0 (or -1) to
     consider all tokens."""
     min_p: float = 0.0
@@ -538,10 +556,10 @@ class SamplingParams(
             repetition_penalty=1.0
             if repetition_penalty is None
             else repetition_penalty,
-            temperature=1.0 if temperature is None else temperature,
+            #temperature=1.0 if temperature is None else temperature,
             watermarking=watermarking,
-            top_p=1.0 if top_p is None else top_p,
-            top_k=top_k,
+            #top_p=1.0 if top_p is None else top_p,
+            #top_k=top_k,
             min_p=min_p,
             seed=seed,
             stop=stop,
